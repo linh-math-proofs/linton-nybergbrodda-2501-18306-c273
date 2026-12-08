@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counterexamples to a Conjecture on the Derived Series of One-Relator Groups"
+  description: "Disproves Conjecture 2.7.3 of Linton and Nyberg-Brodda (arXiv:2501.18306; Conjecture 4.8 of Linton, Bull. Lond. Math. Soc. 2025) on the derived series of one-relator groups via two explicit torsion-free two-generator counterexamples, including a length-14 bicyclic-unit relator formally verified in Lean 4."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20F05", "20E26", "20F14"]
+
+sources:
+  - title: "Counterexamples to a Conjecture on the Derived Series of One-Relator Groups"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/blob/main/NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root. Zenodo archive: https://doi.org/10.5281/zenodo.24968896."
+    license: "Apache-2.0"
+  - title: "The theory of one-relator groups: history and recent progress"
+    authors: ["Marco Linton", "Carl-Fredrik Nyberg-Brodda"]
+    id: "arxiv:2501.18306"
+    type: "paper"
+    location: "https://arxiv.org/abs/2501.18306"
+    relationship: "background"
+    note: "Poses Conjecture 2.7.3 (originally Conjecture 4.8 of Linton, Bull. Lond. Math. Soc. 2025)."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Complete, sorry-free Lean 4 formalization of the disproof of Conjecture 2.7.3 via the length-14 bicyclic-unit relator, verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "Gemini (Google DeepMind)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Mechanically verified with lake build and Comparator."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Verified against source paper and Lean specification."
+
+alignment:
+  namespace: "LNB2501C273"
+  statements:
+    - source: "Conjecture 2.7.3 of Linton and Nyberg-Brodda (arXiv:2501.18306) / Conjecture 4.8 of Linton (BLMS 2025)."
+      lean: "LNB2501C273.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution.lean."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
