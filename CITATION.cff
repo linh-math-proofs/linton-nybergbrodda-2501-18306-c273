@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "Counterexamples to a Conjecture on the Derived Series of One-Relator Groups"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -28,6 +29,12 @@ keywords:
 references:
   - type: article
     title: "The theory of one-relator groups: history and recent progress"
+    authors:
+      - given-names: "Marco"
+        family-names: "Linton"
+      - given-names: "Carl-Fredrik"
+        family-names: "Nyberg-Brodda"
+    year: 2025
     identifiers:
       - type: other
         value: "arXiv:2501.18306"
