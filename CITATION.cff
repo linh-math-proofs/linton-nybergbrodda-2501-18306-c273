@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Counterexamples to a Conjecture on the Derived Series of One-Relator Groups"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Two torsion-free two-generator one-relator counterexamples disprove Conjecture 2.7.3 of Linton and Nyberg-Brodda. The primary example is a length-14 bicyclic-unit relator; the independent second example is BG(1,3). Exact-arithmetic checks cover both examples, while Lean verifies only the primary length-14 disproof."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.24968896"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24968896"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "one-relator groups"
+  - "derived series"
+  - "residually solvable"
+  - "bicyclic units"
+  - "Baumslag-Gersten groups"
+references:
+  - type: article
+    title: "The theory of one-relator groups: history and recent progress"
+    identifiers:
+      - type: other
+        value: "arXiv:2501.18306"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2501.18306"
