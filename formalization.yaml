@@ -50,15 +50,53 @@ automation:
       models:
         - "Claude (Anthropic)"
         - "Gemini (Google DeepMind)"
-      framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      framework: "AI-assisted mathematical research and computational search"
+      tool_setup: >-
+        Computational searches explored candidate relators, finite quotients, and
+        representations to identify candidate examples and witnesses. These
+        searches guided proof development; they are exploratory and are not
+        themselves a proof.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
-      prompting_notes: "n/a"
+      prompting_notes: >-
+        Search was used for discovery and testing of candidate constructions;
+        final claims are supported by the exact-arithmetic verifier and the
+        separately described Lean formalization.
+    - method: "other"
+      framework: "Independent exact-arithmetic verifier shipped with the repository"
+      tool_setup: >-
+        The standalone verifier uses exact integer and rational arithmetic, free-group
+        word reduction, group computations, and exhaustive finite-group checks.
+      prompting_notes: >-
+        For the length-14 bicyclic-unit example, the script checks the relator's
+        word properties and decomposition, the exact 3-commutator identity and
+        normal-closure membership, the Sanov matrix congruence, the map to
+        Z^3 semidirect S_3 separating the relator image from conjugates of
+        plus or minus a^2, and a finite S_8 witness that the normal closure is
+        nontrivial. For BG(1,3), it checks the exact Britton normal form showing the
+        relator is 1 and the specified element has reduced t-length 8 and is
+        nontrivial, plus the finite-order arithmetic behind its vanishing in
+        solvable quotients. In the order-24 Q_8 semidirect C_3 model it checks
+        the group operations and derived length 3, that the relator and element
+        map to 1, that all ten relator prefixes have distinct images, and that
+        a, a^-1, t, and t^-1 have distinct images.
+    - method: "other"
+      framework: "Lean 4 and Mathlib proof assistant; lake build and Comparator"
+      tool_setup: >-
+        Lean 4.35.0; Comparator accepts LNB2501C273.main_target using only
+        propext, Classical.choice, and Quot.sound.
+      prompting_notes: >-
+        Lean verifies only Theorem 1, the primary length-14 bicyclic-unit
+        disproof of Conjecture 2.7.3 (LNB2501C273.main_target). It does not
+        formalize the separate BG(1,3) counterexample in Theorem 2.
   spend_usd: "not tracked"
-  notes: "Mechanically verified with lake build and Comparator."
+  notes: >-
+    Computational search was exploratory and supported discovery rather than
+    serving as proof. The independent exact-arithmetic verifier checks claims in
+    both examples. Lean/Comparator verifies only the length-14 primary disproof,
+    not the separate BG(1,3) counterexample.
 
 fidelity:
   divergences: "None."
