@@ -3,9 +3,9 @@
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24968896](https://doi.org/10.5281/zenodo.24968896)  
 **Source Problem:** [arXiv:2501.18306](https://arxiv.org/abs/2501.18306)  
-**Read:** [Overview](proof-overview.pdf) · [Research Note](NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
-Two torsion-free two-generator one-relator counterexamples disprove Conjecture 2.7.3 of Linton and Nyberg-Brodda. The primary example is a length-14 bicyclic-unit relator; the independent second example is BG(1,3). Exact-arithmetic checks cover both examples, while Lean verifies only the primary length-14 disproof.
+We refute Conjecture 2.7.3 of Linton and Nyberg-Brodda (originally Conjecture 4.8 of Linton, Bull. Lond. Math. Soc. 2026), which asserts that every one-relator group G = F/⟨⟨w⟩⟩ admits a word r ∈ F with w ∈ r[⟨⟨r⟩⟩, ⟨⟨r⟩⟩] and G^(ω+1) = G^(ω) = ⟨⟨r⟩⟩_G. We exhibit two explicit torsion-free two-generator counterexamples: a length-14 relator w = a t a^4 t^-1 a t a^-4 t^-1 lifted from a bicyclic unit in ℤ[C_2 * ℤ]^× (giving G^(ω+1) = G^(ω) = ⟨⟨a^2⟩⟩_G ≠ 1 and G/G^(ω) ≅ C_2 * ℤ, yet admitting no witness r), and the Baumslag-Gersten group BG(1,3) = ⟨a, t | [t a t^-1, a] = a^2⟩ (which we show is not residually solvable and likewise admits no witness r). The disproof via the length-14 counterexample is formally verified in Lean using only standard axioms.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
@@ -20,7 +20,28 @@ The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (96 lines, S
 | `LNB2501C273.answer` | exported answer / definition | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
 | `LNB2501C273.main_target` | main verified theorem | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
 
-**Scope:** Lean verifies the disproof of Conjecture 2.7.3 using the primary length-14 bicyclic-unit counterexample. It does not formalize the separate BG(1,3) counterexample.
+**Dictionary to the paper:**
+
+| Lean | Paper |
+|---|---|
+| `LNB2501C273.derivedOmega` | G^(ω) = ⋂_{n ≥ 0} G^(n) |
+| `LNB2501C273.derivedOmegaSucc` | G^(ω+1) = [G^(ω), G^(ω)] |
+| `LNB2501C273.OneRelatorGroup` | One-relator group G = F(α) / ⟨⟨w⟩⟩_F |
+| `LNB2501C273.IsResidualRelator` | Witness condition: r^-1 w ∈ [⟨⟨r⟩⟩_F, ⟨⟨r⟩⟩_F], G^(ω) = ⟨⟨q(r)⟩⟩_G, and G^(ω+1) = G^(ω) |
+| `LNB2501C273.DerivedSeriesConjecture` | Conjecture 2.7.3 of Linton-Nyberg-Brodda (Conjecture 4.8 of Linton) |
+| `LNB2501C273.wRel` | Length-14 counterexample relator w = a t a^4 t^-1 a t a^-4 t^-1 ∈ F(a, t) |
+| `LNB2501C273.H_le_derivedOmega` | H = ⟨⟨q(a^2)⟩⟩_G ≤ G^(ω) (Lemma 3) |
+| `LNB2501C273.SanovResidual.derivedOmega_c2_free_z` | Residual solvability of Q = ⟨a, t | a^2 = 1⟩ ≅ C_2 * ℤ (Theorem 1(ii)) |
+| `LNB2501C273.derivedOmega_wRel_eq_H` | G^(ω) = ⟨⟨q(a^2)⟩⟩_G for G = F(a, t) / ⟨⟨w⟩⟩_F |
+| `LNB2501C273.Freiheitssatz.magnus_freiheitssatz` | Magnus's Freiheitssatz (1930), proved via HnnEmbed.exists_hnn_embedding |
+| `LNB2501C273.normalClosure_r_eq_N_and_conj` | Any witness r has ⟨⟨r⟩⟩_F = ⟨⟨a^2⟩⟩_F and r = g a^(±2) g^-1 (Lemma 4) |
+| `LNB2501C273.phiTilde` | Homomorphism F(a, t) → ℤ^3 ⋊ S_3 killing [N, N] and separating w from conjugates of a^(±2) |
+| `LNB2501C273.not_derivedSeriesConjecture` | Theorem 1(i): Conjecture 2.7.3 is false |
+| `LNB2501C273.main_target` | Specification target theorem (answer = false, ¬ DerivedSeriesConjecture) |
+
+**Scope:** Verifies the full disproof of Conjecture 2.7.3 (LNB2501C273.answer = false, ¬ LNB2501C273.DerivedSeriesConjecture over arbitrary generating types α : Type) using the length-14 bicyclic-unit counterexample w = a t a^4 t^-1 a t a^-4 t^-1 in F(a, t), including G^(ω) = ⟨⟨q(a^2)⟩⟩_G and a self-contained proof of Magnus's Freiheitssatz using only standard axioms. Does not formalize torsion-freeness of G, non-triviality G^(ω) ≠ 1 via S_8, or the independent second counterexample BG(1,3) (Theorem 2).
+
+**Mechanization boundary:** Formally verified in Lean (standard axioms only): the specification (Defs.lean), the HNN embedding theorem via van der Waerden's trick (HnnEmbed.lean), Magnus's Freiheitssatz (Freiheitssatz.lean), residual solvability of C_2 * ℤ (SanovResidual.lean), G^(ω) = ⟨⟨q(a^2)⟩⟩_G, and ¬ DerivedSeriesConjecture via w = a t a^4 t^-1 a t a^-4 t^-1 (Solution.lean). Prose-only (also checked in exact-arithmetic Python scripts): torsion-freeness of G via Karrass-Magnus-Solitar, non-triviality G^(ω) ≠ 1 via G ↠ S_8, and the independent counterexample BG(1,3) (Theorem 2).
 
 See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module map, and full trust-base audit.
 
@@ -28,7 +49,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
+| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
 | Static anti-cheating scan | PASS (`files=6 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `696cf397a1ba0a4c…`, `Defs.lean` `78822fba1ba02226…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
 | GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
@@ -55,8 +76,8 @@ python3 scripts/verify_alt.py
 
 | path | what |
 |---|---|
-| [`proof-overview.pdf`](proof-overview.pdf) | Short standalone Overview of the result, obstruction, and proof mechanism |
-| [`NOTE.pdf`](NOTE.pdf) / [`NOTE.tex`](NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
+| [`OVERVIEW.pdf`](OVERVIEW.pdf) | Short standalone Overview of the result, obstruction, and proof mechanism |
+| [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) / [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
 | [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
 | [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |
 | [`Solution.lean`](Solution.lean) | Top-level Lean 4 proof assembly |

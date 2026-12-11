@@ -7,7 +7,7 @@ authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "Two torsion-free two-generator one-relator counterexamples disprove Conjecture 2.7.3 of Linton and Nyberg-Brodda. The primary example is a length-14 bicyclic-unit relator; the independent second example is BG(1,3). Exact-arithmetic checks cover both examples, while Lean verifies only the primary length-14 disproof."
+abstract: "We refute Conjecture 2.7.3 of Linton and Nyberg-Brodda (originally Conjecture 4.8 of Linton, Bull. Lond. Math. Soc. 2026), which asserts that every one-relator group G = F/⟨⟨w⟩⟩ admits a word r ∈ F with w ∈ r[⟨⟨r⟩⟩, ⟨⟨r⟩⟩] and G^(ω+1) = G^(ω) = ⟨⟨r⟩⟩_G. We exhibit two explicit torsion-free two-generator counterexamples: a length-14 relator w = a t a^4 t^-1 a t a^-4 t^-1 lifted from a bicyclic unit in ℤ[C_2 ℤ]^× (giving G^(ω+1) = G^(ω) = ⟨⟨a^2⟩⟩_G ≠ 1 and G/G^(ω) ≅ C_2 ℤ, yet admitting no witness r), and the Baumslag-Gersten group BG(1,3) = ⟨a, t | [t a t^-1, a] = a^2⟩ (which we show is not residually solvable and likewise admits no witness r). The disproof via the length-14 counterexample is formally verified in Lean using only standard axioms."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273"
 date-released: "2026-12-11"

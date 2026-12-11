@@ -1,6 +1,6 @@
 # Review guide: Counterexamples to a Conjecture on the Derived Series of One-Relator Groups
 
-This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
+This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
 - **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24968896](https://doi.org/10.5281/zenodo.24968896)
 - **Source problem:** [arXiv:2501.18306](https://arxiv.org/abs/2501.18306)
@@ -20,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `LNB2501C273.main_target`
 - **Exported answer/definition(s):** `LNB2501C273.answer`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -125,10 +125,30 @@ end LNB2501C273
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Lean verifies the disproof of Conjecture 2.7.3 using the primary length-14 bicyclic-unit counterexample. It does not formalize the separate BG(1,3) counterexample.
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `LNB2501C273.derivedOmega` | G^(ω) = ⋂_{n ≥ 0} G^(n) |
+| `LNB2501C273.derivedOmegaSucc` | G^(ω+1) = [G^(ω), G^(ω)] |
+| `LNB2501C273.OneRelatorGroup` | One-relator group G = F(α) / ⟨⟨w⟩⟩_F |
+| `LNB2501C273.IsResidualRelator` | Witness condition: r^-1 w ∈ [⟨⟨r⟩⟩_F, ⟨⟨r⟩⟩_F], G^(ω) = ⟨⟨q(r)⟩⟩_G, and G^(ω+1) = G^(ω) |
+| `LNB2501C273.DerivedSeriesConjecture` | Conjecture 2.7.3 of Linton-Nyberg-Brodda (Conjecture 4.8 of Linton) |
+| `LNB2501C273.wRel` | Length-14 counterexample relator w = a t a^4 t^-1 a t a^-4 t^-1 ∈ F(a, t) |
+| `LNB2501C273.H_le_derivedOmega` | H = ⟨⟨q(a^2)⟩⟩_G ≤ G^(ω) (Lemma 3) |
+| `LNB2501C273.SanovResidual.derivedOmega_c2_free_z` | Residual solvability of Q = ⟨a, t | a^2 = 1⟩ ≅ C_2 * ℤ (Theorem 1(ii)) |
+| `LNB2501C273.derivedOmega_wRel_eq_H` | G^(ω) = ⟨⟨q(a^2)⟩⟩_G for G = F(a, t) / ⟨⟨w⟩⟩_F |
+| `LNB2501C273.Freiheitssatz.magnus_freiheitssatz` | Magnus's Freiheitssatz (1930), proved via HnnEmbed.exists_hnn_embedding |
+| `LNB2501C273.normalClosure_r_eq_N_and_conj` | Any witness r has ⟨⟨r⟩⟩_F = ⟨⟨a^2⟩⟩_F and r = g a^(±2) g^-1 (Lemma 4) |
+| `LNB2501C273.phiTilde` | Homomorphism F(a, t) → ℤ^3 ⋊ S_3 killing [N, N] and separating w from conjugates of a^(±2) |
+| `LNB2501C273.not_derivedSeriesConjecture` | Theorem 1(i): Conjecture 2.7.3 is false |
+| `LNB2501C273.main_target` | Specification target theorem (answer = false, ¬ DerivedSeriesConjecture) |
+
+- **Formalized scope:** Verifies the full disproof of Conjecture 2.7.3 (LNB2501C273.answer = false, ¬ LNB2501C273.DerivedSeriesConjecture over arbitrary generating types α : Type) using the length-14 bicyclic-unit counterexample w = a t a^4 t^-1 a t a^-4 t^-1 in F(a, t), including G^(ω) = ⟨⟨q(a^2)⟩⟩_G and a self-contained proof of Magnus's Freiheitssatz using only standard axioms. Does not formalize torsion-freeness of G, non-triviality G^(ω) ≠ 1 via S_8, or the independent second counterexample BG(1,3) (Theorem 2).
+- **Mechanization boundary:** Formally verified in Lean (standard axioms only): the specification (Defs.lean), the HNN embedding theorem via van der Waerden's trick (HnnEmbed.lean), Magnus's Freiheitssatz (Freiheitssatz.lean), residual solvability of C_2 * ℤ (SanovResidual.lean), G^(ω) = ⟨⟨q(a^2)⟩⟩_G, and ¬ DerivedSeriesConjecture via w = a t a^4 t^-1 a t a^-4 t^-1 (Solution.lean). Prose-only (also checked in exact-arithmetic Python scripts): torsion-freeness of G via Karrass-Magnus-Solitar, non-triviality G^(ω) ≠ 1 via G ↠ S_8, and the independent counterexample BG(1,3) (Theorem 2).
+- **Statement divergences from source paper:** The Lean formalization proves the same counterexample relator w = a t a^4 t^-1 a t a^-4 t^-1 and exact target theorem (¬ DerivedSeriesConjecture), while using an earlier internal route on three steps compared to the streamlined prose proof of Theorem 1: (1) Solution.lean uses a 3-commutator identity (three_comm_identity) rather than the refactored 2-commutator identity (Lemma 3); (2) Solution.lean proves residual solvability of C_2 * ℤ via Sanov's SL_2(ℤ) embedding and congruence subgroups Γ(2^(2^n)) (SanovResidual.lean) to deduce ⟨⟨r⟩⟩_F = ⟨⟨a^2⟩⟩_F before applying Magnus's Freiheitssatz, rather than the one-way Freiheitssatz and a-exponent-sum shortcut (Lemma 4); (3) Solution.lean separates w from conjugates of a^(±2) via ℤ^3 ⋊ S_3 (phiTilde) rather than its mod-3 quotient (ℤ/3ℤ) ⋊ S_3 ≤ Sym((ℤ/3ℤ)^2).
 
 ## 3. Proof architecture and module map
+
+Above Defs.lean, the Lean proof is organized into four modules. HnnEmbed.lean establishes the HNN embedding lemma by van der Waerden's normal-form action on coset sequences, and Freiheitssatz.lean builds Magnus's Freiheitssatz from scratch by strong induction on cyclically reduced word length. Independently, SanovResidual.lean embeds F_2 into SL_2(ℤ) via Sanov matrices, bounds the derived series by congruence subgroups Γ(2^(2^n)), and lifts residual solvability to C_2 * ℤ ≅ F_2 ⋊ C_2. Finally, Solution.lean combines the commutator identity for wRel, derivedOmega_c2_free_z, magnus_freiheitssatz, and the separating homomorphism phiTilde : F(a, t) → ℤ^3 ⋊ S_3 to prove not_derivedSeriesConjecture and main_target.
 
 Total Lean source: **6 modules** (**3,843 lines**).
 
