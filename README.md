@@ -1,9 +1,17 @@
 # Counterexamples to a Conjecture on the Derived Series of One-Relator Groups
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24968896](https://doi.org/10.5281/zenodo.24968896)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24968895](https://doi.org/10.5281/zenodo.24968895)  
 **Source Problem:** [arXiv:2501.18306](https://arxiv.org/abs/2501.18306)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.24968895)
 
 We refute Conjecture 2.7.3 of Linton and Nyberg-Brodda (originally Conjecture 4.8 of Linton, Bull. Lond. Math. Soc. 2026), which asserts that every one-relator group G = F/⟨⟨w⟩⟩ admits a word r ∈ F with w ∈ r[⟨⟨r⟩⟩, ⟨⟨r⟩⟩] and G^(ω+1) = G^(ω) = ⟨⟨r⟩⟩_G. We exhibit two explicit torsion-free two-generator counterexamples: a length-14 relator w = a t a^4 t^-1 a t a^-4 t^-1 lifted from a bicyclic unit in ℤ[C_2 * ℤ]^× (giving G^(ω+1) = G^(ω) = ⟨⟨a^2⟩⟩_G ≠ 1 and G/G^(ω) ≅ C_2 * ℤ, yet admitting no witness r), and the Baumslag-Gersten group BG(1,3) = ⟨a, t | [t a t^-1, a] = a^2⟩ (which we show is not residually solvable and likewise admits no witness r). The disproof via the length-14 counterexample is formally verified in Lean using only standard axioms.
 
@@ -115,7 +123,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {Counterexamples to a Conjecture on the Derived Series of One-Relator Groups},
   year         = {2026},
-  doi          = {10.5281/zenodo.24968896},
-  url          = {https://doi.org/10.5281/zenodo.24968896}
+  doi          = {10.5281/zenodo.24968895},
+  url          = {https://doi.org/10.5281/zenodo.24968895}
 }
 ```
